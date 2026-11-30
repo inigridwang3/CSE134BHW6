@@ -1,0 +1,14 @@
+---
+layout: base.njk
+title: Projects
+permalink: /projects/index.html
+---
+<h1>Projects</h1>
+<ul class="project-list">
+  {% for project in collections.projects %}
+    <li>
+      <h2><a href="{{ project.url }}">{{ project.data.title }}</a></h2>
+      {% if project.data.summary %}<p>{{ project.data.summary }}</p>{% endif %}
+    </li>
+  {% endfor %}
+</ul>
