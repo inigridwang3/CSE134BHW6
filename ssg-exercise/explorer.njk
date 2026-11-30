@@ -1,0 +1,50 @@
+---
+layout: base.njk
+title: Project Explorer
+permalink: /explorer/index.html
+---
+<p>
+  <a href="/index/">Home</a> ·
+  <a href="/about/">About</a> ·
+  <a href="/projects/">All Projects</a>
+</p>
+
+<section id="explorer-view" aria-labelledby="explorer-heading">
+  <h2 id="explorer-heading">Filter &amp; Validate Portfolio Projects</h2>
+
+  <form id="project-filter-form">
+    <label for="topic-input">Topic or focus area</label>
+    <input
+      id="topic-input"
+      name="topic"
+      type="text"
+      placeholder="e.g., eleventy, keyboard, widget"
+      required
+    />
+
+    <label for="project-select">Optional featured project</label>
+    <select id="project-select" name="projectSlug">
+      <option value="">Any matching project</option>
+      <option value="eleventy-migration">Eleventy Migration</option>
+      <option value="keyboard-theme-refinements">Keyboard Theme Refinements</option>
+      <option value="project-panel-widget">Project Panel Widget</option>
+    </select>
+
+    <button type="submit">Explore Topic</button>
+  </form>
+
+  <div id="status-area" role="status" aria-live="polite"></div>
+</section>
+
+<section id="result-view" hidden aria-labelledby="result-heading">
+  <div class="result-toolbar">
+    <button type="button" id="back-to-form-btn">← Back to Explorer</button>
+    <button type="button" id="retry-btn" hidden>Retry Request</button>
+  </div>
+
+  <h2 id="result-heading">Validated Topic Matches</h2>
+  <p id="validated-summary"></p>
+  <ul id="matching-projects"></ul>
+</section>
+
+<script src="/explorer.js" defer></script>
