@@ -19,14 +19,14 @@
 - **JavaScript disabled:** With JavaScript disabled, `<nav>` links, `/projects/` index and detail pages, back links, and the static fallback inside `<project-panel-widget>` remain readable and usable.
 - **View control & `localStorage`:** Clicking or keyboard-activating the surrounding view control updates the observed attribute (`attributeChangedCallback`), persists the selection in `localStorage`, and restores it after a full page reload.
 
-### 3. Technical Explanation — Option [A / B / C / D]
-- **Chosen option:** [Pick one: A (Static Rendering), B (Fetch and Error Handling), C (Progressive Enhancement), or D (Performance).]
-- **How it works in my site:** [Explain how your Eleventy templates, `project-panel.js`, and browser checks handle this option, citing specific files, URLs, and observed behavior.]
+### 3. Technical Explanation — Option A (Static Rendering)
+- **Chosen option:** Option A (Static Rendering). <!-- CHANGED (Section 3) -->
+- **How it works in my site:** At build time (`npm run build`), Eleventy renders pages into `_site` using `base.njk` for the outer HTML shell, `/style.css` link, `<header>` with `<h1>{{ title }}</h1>` and `<nav aria-label="Main navigation">` (`/index/`, `/about/`, `/projects/`), `<main>{{ content | safe }}</main>`, and the shared `<footer>`. Individual project detail pages use `project.njk` (`layout: base.njk`) to output a static `<a href="/projects/">← Back to Projects</a>` link, `{{ title }}`, optional `{{ summary }}`, optional `{{ date }}` and `{{ role }}` metadata, and rendered markdown via `{{ content | safe }}`. In the browser, direct URL loads and navigation with JavaScript disabled still receive complete, readable HTML documents from `_site`, while `project-panel.js` adds client-side interactivity on top of the rendered page. <!-- CHANGED (Section 3) -->
 
-### 4. Respond to a Changed Requirement — Option [A / B / C]
-- **Chosen option:** [Pick one: A (API Frequently Unavailable), B (Teammate Adding Markdown Entries), or C (Visitors Having Trouble Finding the Right Entry).]
-- **Approach & file changes:** [Describe what you would change in `projects/*.md`, `_includes/project.njk`, `index.njk`, or `project-panel.js`.]
-- **Tradeoff & verification:** [State one concrete tradeoff and how you would test/verify the updated behavior.]
+### 4. Respond to a Changed Requirement — Option B (Teammate Adding Markdown Entries)
+- **Chosen option:** Option B (Teammate Adding Markdown Entries). <!-- CHANGED (Section 4) -->
+- **Approach & file changes:** Because `project.njk` already reads `title`, `summary`, `date`, `role`, and `{{ content | safe }}` inside `base.njk`'s `<main>` region, a teammate can add a new project markdown file under `projects/` with matching front matter (`title`, `summary`, `date`, `role`) and body content without modifying `base.njk` or `project.njk`. If the new entry also embeds `<project-panel>` and `#toggle-compact-btn`, include the `<script>` for `project-panel.js` on that page/template, and consider scoping external toggle lookup or keeping front matter keys consistent across entries. <!-- CHANGED (Section 4) -->
+- **Tradeoff & verification:** Relying on front-matter conventions (`title`, `summary`, `date`, `role`) keeps templates minimal, but missing or mistyped front-matter fields or forgetting to include `project-panel.js` on a widget page can leave metadata blank or the custom element unenhanced. To verify, add a sample project markdown file, run `npm run build`, inspect the generated page in `_site` and via `npx eleventy --serve` (confirming `/projects/` navigation, the `← Back to Projects` link, rendered front matter, and `<project-panel>` behavior), and test with JavaScript disabled. <!-- CHANGED (Section 4) -->
 
 ### 5. Evaluate an AI Code Review
 ![AI Review 1](AIReview1.png)
